@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin script execution simulator | BTC Study</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔗 Bitcoin script execution simulator</h1>
+            <p class="subtitle">Interactive visual learning of Bitcoin script verification mechanism</p>
+            <a href="https://btcstudy.github.io/" class="github-link" target="_blank">
+                🏠 Return to BTC Study Home Page
+            </a>
+        </div>
+
+        <div class="transaction-selector" id="txSelector">
+            <!-- Buttons injected by visualizer.js after fetching /api/transactions -->
+            <div class="loading">Loading transactions…</div>
+        </div>
+
+        <div id="txInfo" class="tx-info"></div>
+
+        <div class="simulator-container">
+            <div class="script-execution">
+                <div class="phase-label" id="phaseLabel"></div>
+
+                <div class="current-instruction" id="currentInstruction">
+                    Click "Next" to start the script verification process
+                </div>
+
+                <div class="hex-panel" id="hexPanel">
+                    <div class="hex-panel-label" id="hexPanelLabel"></div>
+                    <div id="hexPanelData"></div>
+                </div>
+
+                <div class="script-display" id="scriptDisplay"></div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="nextStep()" id="nextBtn">
+                        ▶️ Next
+                    </button>
+                    <button class="btn btn-secondary" onclick="reset()">
+                        🔄 Reset
+                    </button>
+                    <button class="btn btn-danger" onclick="autoExecute()" id="autoBtn">
+                        ⚡ Auto execute
+                    </button>
+                </div>
+
+                <div class="execution-log" id="executionLog"></div>
+            </div>
+
+            <div class="stack-container">
+                <h3>📚 Execution stack</h3>
+                <div class="stack" id="stack">
+                    <div class="stack-empty">Stack is empty, waiting for execution…</div>
+                </div>
+                <div id="verificationResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="visualizer.js"></script>
+</body>
+</html>
